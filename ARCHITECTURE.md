@@ -59,6 +59,10 @@ dispatcher and close flow without creating a window.
 
 Edit `assets/ui/shell.html`, the files in `assets/ui/src/`, and the stylesheets in
 `assets/ui/styles/`. `assets/ui/index.html` and `tailwind/app.built.css` are generated.
+The UI build also copies Mermaid's standalone bundle to `assets/ui/mermaid.min.js`.
+The host embeds and serves it locally on demand. `mermaid.js` renders fenced code
+in Live and preview views, serializes asynchronous rendering, rejects stale results,
+and preserves the original source for editing. Print preparation awaits diagrams.
 
 | Module                           | Responsibility                                                       |
 | -------------------------------- | -------------------------------------------------------------------- |

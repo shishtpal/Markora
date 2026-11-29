@@ -27,9 +27,8 @@ const bridge = createBridge((message) => {
       bridge.send({ type: "printReady", token: message.token });
       return;
     }
-    editor.preparePrint();
     // Let the browser lay out the complete preview before native printing starts.
-    document.fonts.ready.then(() =>
+    Promise.all([editor.preparePrint(), document.fonts.ready]).then(() =>
       requestAnimationFrame(() => {
         bridge.send({ type: "printReady", token: message.token });
       }),

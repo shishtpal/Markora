@@ -1,6 +1,6 @@
 [package]
 name = "markora"
-version = "0.2.4-alpha"
+version = "0.2.5-alpha"
 edition = "2024"
 rust-version = "1.95"
 description = "Markora Markdown editor with a WebView2 interface on Windows and a native source editor on Linux"
@@ -8,7 +8,12 @@ license = "MIT"
 publish = false
 
 [dependencies]
-eframe = { version = "=0.36.2", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+eframe = { version = "=0.36.2", default-features = false, features = [
+  "default_fonts",
+  "glow",
+  "x11",
+  "wayland",
+] }
 rfd = "0.15"
 pulldown-cmark = { version = "0.13", default-features = false, features = ["simd", "html"] }
 raw-window-handle = "0.6"

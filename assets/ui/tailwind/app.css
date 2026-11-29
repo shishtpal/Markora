@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@source not "../mermaid.min.js";
 @import "../styles/tokens.css";
 @import "../styles/shell.css";
 @import "../styles/editor.css";
+@import "../styles/mermaid.css";
 @import "../styles/github.css";
 @import "../styles/dialogs.css";
 @import "../styles/reading.css";

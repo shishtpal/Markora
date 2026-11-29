@@ -4,6 +4,7 @@ import { createImageEdits } from "./editor-images.js";
 import { createEditMode } from "./edit-mode.js";
 import { createEditorPosition } from "./editor-position.js";
 import { handleMarkdownKey } from "./markdown-keys.js";
+import { renderMermaid } from "./mermaid.js";
 export function createEditor(onChange, onFlush = () => {}) {
   let doc = {
     id: 0,
@@ -67,6 +68,7 @@ export function createEditor(onChange, onFlush = () => {}) {
       lastPreview = doc.previewHtml;
       lastPreviewDocId = doc.id;
     }
+    return renderMermaid($("#preview-document"));
   }
   window.addEventListener("beforeprint", ensurePreview);
   window.matchMedia("print").addEventListener("change", (event) => {

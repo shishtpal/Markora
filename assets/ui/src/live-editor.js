@@ -2,6 +2,7 @@ import { connectLiveTasks } from "./live-tasks.js";
 import { element, resolveMedia } from "./dom.js";
 import { createLivePosition } from "./live-position.js";
 import { handleMarkdownKey } from "./markdown-keys.js";
+import { renderMermaid } from "./mermaid.js";
 
 const INITIAL_BATCH = 60;
 const FRAME_BATCH = 150;
@@ -60,6 +61,7 @@ export function createLiveEditor(root, getDocument, change, flushEdit = () => {}
     node.tabIndex = 0;
     node.dataset.block = String(index);
     node.setAttribute("aria-label", `Markdown block ${index + 1}`);
+    renderMermaid(node);
     return node;
   }
   function appendRange(blocks, docId, start, end) {

@@ -1,0 +1,19 @@
+.markdown-body .mermaid-diagram {
+  margin: 1em 0;
+  overflow: auto;
+  text-align: center;
+  break-inside: avoid;
+}
+
+.markdown-body .mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.markdown-body .mermaid-error {
+  margin: 0.5em 0 1em;
+  color: var(--doc-muted, var(--muted));
+  font-size: 0.875em;
+}

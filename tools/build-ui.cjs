@@ -4,6 +4,11 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 function build() {
+  // Ship the standalone renderer locally; diagrams never depend on a CDN.
+  fs.copyFileSync(path.join(root, 'node_modules/mermaid/dist/mermaid.min.js'),
+    path.join(root, 'assets/ui/mermaid.min.js'));
+  fs.copyFileSync(path.join(root, 'node_modules/mermaid/LICENSE'),
+    path.join(root, 'licenses/MERMAID-LICENSE'));
   const result = spawnSync(process.execPath, [
     path.join(root, 'node_modules/@tailwindcss/cli/dist/index.mjs'),
     '-i', 'assets/ui/tailwind/app.css', '-o', 'assets/ui/tailwind/app.built.css',

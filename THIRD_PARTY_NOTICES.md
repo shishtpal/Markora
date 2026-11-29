@@ -7,6 +7,9 @@ For crates that omit license files from their package archive, `licenses/rust/`
 contains upstream texts; `licenses/rust-upstream.json` records their exact source
 revisions. Refresh these entries when upgrading those dependencies.
 Tailwind CSS is MIT licensed; its generated CSS retains the upstream notice.
+The web interface bundles Mermaid locally for diagram rendering under the MIT
+license (`licenses/MERMAID-LICENSE`). Its standalone bundle retains upstream
+dependency license notices.
 
 The web interface bundles unmodified IBM Plex Mono, Noto Sans Devanagari and
 Space Grotesk fonts under the SIL Open Font License 1.1. Their copyright and

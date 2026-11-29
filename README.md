@@ -43,6 +43,10 @@ and [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/l
   in the theme cycle. Palette reference: [github-markdown-css](https://github.com/sindresorhus/github-markdown-css).
 - CommonMark/GFM rendering supports headings, lists, quotes, fenced code, links,
   images, tables, strikethrough and task lists. Raw HTML is displayed as text.
+- Fenced `mermaid` code blocks render as diagrams in Live, Split and fullscreen
+  reading, including PDF/print output. Rendering works offline and follows light/dark
+  mode. Invalid diagrams show their source and a syntax error hint. Edit a diagram
+  like any other Live block; Markdown files retain the original Mermaid source.
 
 The Live editor keeps the active block as Markdown source. Its edits, source
 editing, previews and file saves all use the same document model. There is no
@@ -289,7 +293,7 @@ Markdown documents stay at their selected file paths.
 ## Publishing and license
 
 GitHub Actions checks and packages Windows and Linux builds on pushes and pull
-requests. A matching `v0.2.4-alpha` tag publishes both downloads and SHA-256 checksums to
+requests. A matching `v0.2.5-alpha` tag publishes both downloads and SHA-256 checksums to
 GitHub Releases. See [PUBLISHING.md](PUBLISHING.md) for the clean first-upload
 procedure, release commands and platform limitations.
 

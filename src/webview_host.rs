@@ -226,6 +226,10 @@ fn serve_app_asset(uri: &str) -> Option<wry::http::Response<Cow<'static, [u8]>>>
     let rel = path.strip_prefix("app/")?;
     let (content_type, body): (&'static str, Cow<'static, [u8]>) = match rel {
         "index.html" => ("text/html; charset=utf-8", load_html_bytes()),
+        "mermaid.min.js" => (
+            "text/javascript; charset=utf-8",
+            Cow::Borrowed(include_bytes!("../assets/ui/mermaid.min.js")),
+        ),
         "fonts/space-grotesk-latin-400-normal.woff2" => (
             "font/woff2",
             Cow::Borrowed(include_bytes!(
@@ -270,7 +274,7 @@ fn serve_app_asset(uri: &str) -> Option<wry::http::Response<Cow<'static, [u8]>>>
             .header("Content-Type", content_type)
             .header(
                 "Cache-Control",
-                if rel == "index.html" {
+                if matches!(rel, "index.html" | "mermaid.min.js") {
                     "no-store"
                 } else {
                     "public, max-age=31536000, immutable"

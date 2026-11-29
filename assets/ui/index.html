@@ -15,9 +15,12 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --spacing: 0.25rem;
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
     --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -173,6 +176,12 @@
   }
 }
 @layer utilities {
+  .collapse {
+    visibility: collapse;
+  }
+  .invisible {
+    visibility: hidden;
+  }
   .visible {
     visibility: visible;
   }
@@ -199,6 +208,27 @@
   .static {
     position: static;
   }
+  .sticky {
+    position: sticky;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
   .block {
     display: block;
   }
@@ -217,8 +247,33 @@
   .inline {
     display: inline;
   }
+  .inline-block {
+    display: inline-block;
+  }
   .table {
     display: table;
+  }
+  .table-cell {
+    display: table-cell;
+  }
+  .size-1 {
+    width: var(--spacing);
+    height: var(--spacing);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
+  .h-40 {
+    height: calc(var(--spacing) * 40);
+  }
+  .h-84 {
+    height: calc(var(--spacing) * 84);
+  }
+  .h-120 {
+    height: calc(var(--spacing) * 120);
   }
   .flex-shrink {
     flex-shrink: 1;
@@ -240,12 +295,18 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .rounded {
+    border-radius: 0.25rem;
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
   .text-wrap {
     text-wrap: wrap;
+  }
+  .capitalize {
+    text-transform: capitalize;
   }
   .lowercase {
     text-transform: lowercase;
@@ -256,12 +317,39 @@
   .italic {
     font-style: italic;
   }
+  .ordinal {
+    --tw-ordinal: ordinal;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .line-through {
+    text-decoration-line: line-through;
+  }
+  .overline {
+    text-decoration-line: overline;
+  }
   .underline {
     text-decoration-line: underline;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .outline {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .drop-shadow {
+    --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.1))) drop-shadow(0 1px 1px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.06)));
+    --tw-drop-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow( 0 1px 1px rgb(0 0 0 / 0.06));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .invert {
+    --tw-invert: invert(100%);
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
@@ -274,6 +362,14 @@
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .ease-in {
+    --tw-ease: var(--ease-in);
+    transition-timing-function: var(--ease-in);
+  }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -1723,6 +1819,23 @@ html[data-md-theme="mars"][data-color="dark"] #document {
   box-shadow: none;
   border-color: transparent;
 }
+.markdown-body .mermaid-diagram {
+  margin: 1em 0;
+  overflow: auto;
+  text-align: center;
+  break-inside: avoid;
+}
+.markdown-body .mermaid-diagram svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+.markdown-body .mermaid-error {
+  margin: 0.5em 0 1em;
+  color: var(--doc-muted, var(--muted));
+  font-size: 0.875em;
+}
 html[data-md-theme="github"][data-color="light"] {
   --gh-bg: #ffffff;
   --gh-text: #1f2328;
@@ -2676,6 +2789,91 @@ html .markdown-body :is(h4, h5, h6) {
   inherits: false;
   initial-value: solid;
 }
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
 @property --tw-outline-style {
   syntax: "*";
   inherits: false;
@@ -2783,6 +2981,25 @@ html .markdown-body :is(h4, h5, h6) {
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-border-style: solid;
+      --tw-ordinal: initial;
+      --tw-slashed-zero: initial;
+      --tw-numeric-figure: initial;
+      --tw-numeric-spacing: initial;
+      --tw-numeric-fraction: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
       --tw-outline-style: solid;
       --tw-blur: initial;
       --tw-brightness: initial;
@@ -4191,11 +4408,103 @@ function handleMarkdownKey(event, textarea, canEdit = () => true, before = "") {
 
 return { inMarkdownFence, markdownKeyEdit, handleMarkdownKey };
 })();
+modules["mermaid"] = (() => {
+// Keep Markdown source in its original <code> node so live editing stays lossless.
+let library;
+let queue = Promise.resolve();
+let nextId = 0;
+const states = new WeakMap();
+
+function loadMermaid() {
+  if (!library) {
+    library = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/app/mermaid.min.js";
+      script.onload = () => resolve(window.mermaid);
+      script.onerror = () => {
+        script.remove();
+        library = null;
+        reject(new Error("Could not load the diagram renderer."));
+      };
+      document.head.append(script);
+    });
+  }
+  return library;
+}
+
+function renderMermaid(root) {
+  const theme = document.documentElement.dataset.color === "dark" ? "dark" : "default";
+  const jobs = [...root.querySelectorAll("pre > code.language-mermaid")].map((code) => {
+    const source = code.textContent;
+    const previous = states.get(code);
+    if (previous?.source === source && previous.theme === theme) return previous.promise;
+    const state = { source, theme, output: previous?.output };
+    states.set(code, state);
+    // Mermaid uses shared configuration and a temporary DOM; serialize its work.
+    state.promise = queue = queue.then(async () => {
+      if (!code.isConnected || states.get(code) !== state) return;
+      const pre = code.parentElement;
+      try {
+        const mermaid = await loadMermaid();
+        if (!code.isConnected || states.get(code) !== state) return;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          suppressErrorRendering: true,
+          theme,
+          // Document directives must not weaken the host's safety policy.
+          secure: ["secure", "securityLevel", "startOnLoad", "suppressErrorRendering",
+            "maxTextSize", "maxEdges", "dompurifyConfig"],
+        });
+        const { svg } = await mermaid.render(`markora-mermaid-${++nextId}`, source);
+        if (!code.isConnected || states.get(code) !== state) return;
+        const output = document.createElement("div");
+        output.className = "mermaid-diagram";
+        output.setAttribute("role", "img");
+        output.setAttribute("aria-label", "Mermaid diagram");
+        output.innerHTML = svg;
+        state.output?.remove();
+        pre.after(output);
+        state.output = output;
+        pre.hidden = true;
+      } catch (error) {
+        if (!code.isConnected || states.get(code) !== state) return;
+        pre.hidden = false;
+        state.output?.remove();
+        const output = document.createElement("div");
+        output.className = "mermaid-error";
+        output.setAttribute("role", "status");
+        output.textContent = "Unable to render Mermaid diagram. Check the diagram syntax.";
+        output.title = String(error?.message || error);
+        pre.after(output);
+        state.output = output;
+      }
+    });
+    return state.promise;
+  });
+  return Promise.all(jobs);
+}
+
+// Theme changes also affect diagrams in previews already present in the DOM.
+let lastColor = document.documentElement.dataset.color;
+new MutationObserver(() => {
+  const color = document.documentElement.dataset.color;
+  if (lastColor === color) return;
+  lastColor = color;
+  renderMermaid(document);
+}).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["data-color"],
+});
+
+return { renderMermaid };
+})();
 modules["live-editor"] = (() => {
 const { connectLiveTasks } = modules["live-tasks"];
 const { element, resolveMedia } = modules["dom"];
 const { createLivePosition } = modules["live-position"];
 const { handleMarkdownKey } = modules["markdown-keys"];
+const { renderMermaid } = modules["mermaid"];
 
 const INITIAL_BATCH = 60;
 const FRAME_BATCH = 150;
@@ -4254,6 +4563,7 @@ function createLiveEditor(root, getDocument, change, flushEdit = () => {}, canEd
     node.tabIndex = 0;
     node.dataset.block = String(index);
     node.setAttribute("aria-label", `Markdown block ${index + 1}`);
+    renderMermaid(node);
     return node;
   }
   function appendRange(blocks, docId, start, end) {
@@ -4684,6 +4994,7 @@ const { createImageEdits } = modules["editor-images"];
 const { createEditMode } = modules["edit-mode"];
 const { createEditorPosition } = modules["editor-position"];
 const { handleMarkdownKey } = modules["markdown-keys"];
+const { renderMermaid } = modules["mermaid"];
 function createEditor(onChange, onFlush = () => {}) {
   let doc = {
     id: 0,
@@ -4747,6 +5058,7 @@ function createEditor(onChange, onFlush = () => {}) {
       lastPreview = doc.previewHtml;
       lastPreviewDocId = doc.id;
     }
+    return renderMermaid($("#preview-document"));
   }
   window.addEventListener("beforeprint", ensurePreview);
   window.matchMedia("print").addEventListener("change", (event) => {
@@ -6973,9 +7285,8 @@ const bridge = createBridge((message) => {
       bridge.send({ type: "printReady", token: message.token });
       return;
     }
-    editor.preparePrint();
     // Let the browser lay out the complete preview before native printing starts.
-    document.fonts.ready.then(() =>
+    Promise.all([editor.preparePrint(), document.fonts.ready]).then(() =>
       requestAnimationFrame(() => {
         bridge.send({ type: "printReady", token: message.token });
       }),

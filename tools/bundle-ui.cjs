@@ -12,6 +12,7 @@ const order = [
   "live-position",
   "table-editing",
   "markdown-keys",
+  "mermaid",
   "live-editor",
   "editor-images",
   "edit-mode",
